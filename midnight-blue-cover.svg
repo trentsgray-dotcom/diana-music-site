@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+
+    <!-- Background -->
+    <radialGradient id="bgGrad" cx="50%" cy="36%" r="75%">
+      <stop offset="0%"   stop-color="#0d1f45"/>
+      <stop offset="55%"  stop-color="#060e20"/>
+      <stop offset="100%" stop-color="#02060f"/>
+    </radialGradient>
+
+    <!-- Moon surface -->
+    <radialGradient id="moonSurface" cx="40%" cy="36%" r="60%">
+      <stop offset="0%"   stop-color="#dbeafe"/>
+      <stop offset="30%"  stop-color="#93c5fd"/>
+      <stop offset="68%"  stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </radialGradient>
+
+    <!-- Moon corona -->
+    <radialGradient id="corona" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#3b82f6" stop-opacity="0.55"/>
+      <stop offset="45%"  stop-color="#1d4ed8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#020810" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Bottom fade-to-black -->
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#02060f" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#02060f" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <!-- Horizon glow -->
+    <radialGradient id="horizonGlow" cx="50%" cy="0%" r="100%">
+      <stop offset="0%"   stop-color="#1d4ed8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#020810" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Vignette -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0%"   stop-color="transparent"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.65"/>
+    </radialGradient>
+
+    <!-- Filters -->
+    <filter id="bigGlow"  x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="32"/>
+    </filter>
+    <filter id="moonGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="starGlow" x="-300%" y="-300%" width="700%" height="700%">
+      <feGaussianBlur stdDeviation="1.8"/>
+    </filter>
+    <filter id="textGlow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+  </defs>
+
+  <!-- ── Background ── -->
+  <rect width="1000" height="1000" fill="url(#bgGrad)"/>
+
+  <!-- ── Stars ── -->
+  <!-- Tiny (r 0.6–0.9) -->
+  <g fill="white">
+    <circle cx="82"  cy="44"  r="0.7" opacity="0.65"/>
+    <circle cx="154" cy="91"  r="0.6" opacity="0.5"/>
+    <circle cx="237" cy="28"  r="0.8" opacity="0.7"/>
+    <circle cx="319" cy="67"  r="0.6" opacity="0.55"/>
+    <circle cx="398" cy="19"  r="0.7" opacity="0.6"/>
+    <circle cx="461" cy="54"  r="0.6" opacity="0.45"/>
+    <circle cx="572" cy="31"  r="0.8" opacity="0.7"/>
+    <circle cx="648" cy="78"  r="0.6" opacity="0.5"/>
+    <circle cx="714" cy="22"  r="0.7" opacity="0.65"/>
+    <circle cx="793" cy="58"  r="0.6" opacity="0.55"/>
+    <circle cx="865" cy="35"  r="0.8" opacity="0.6"/>
+    <circle cx="942" cy="82"  r="0.6" opacity="0.5"/>
+    <circle cx="56"  cy="138" r="0.7" opacity="0.55"/>
+    <circle cx="128" cy="175" r="0.6" opacity="0.45"/>
+    <circle cx="201" cy="122" r="0.8" opacity="0.6"/>
+    <circle cx="276" cy="160" r="0.6" opacity="0.5"/>
+    <circle cx="68"  cy="230" r="0.7" opacity="0.5"/>
+    <circle cx="143" cy="268" r="0.6" opacity="0.4"/>
+    <circle cx="42"  cy="310" r="0.7" opacity="0.45"/>
+    <circle cx="116" cy="345" r="0.6" opacity="0.4"/>
+    <circle cx="34"  cy="398" r="0.7" opacity="0.5"/>
+    <circle cx="92"  cy="432" r="0.6" opacity="0.38"/>
+    <circle cx="726" cy="130" r="0.7" opacity="0.55"/>
+    <circle cx="802" cy="167" r="0.6" opacity="0.45"/>
+    <circle cx="878" cy="115" r="0.8" opacity="0.6"/>
+    <circle cx="950" cy="152" r="0.6" opacity="0.5"/>
+    <circle cx="763" cy="218" r="0.7" opacity="0.5"/>
+    <circle cx="840" cy="255" r="0.6" opacity="0.4"/>
+    <circle cx="916" cy="200" r="0.7" opacity="0.48"/>
+    <circle cx="968" cy="240" r="0.6" opacity="0.38"/>
+    <circle cx="830" cy="318" r="0.7" opacity="0.45"/>
+    <circle cx="906" cy="355" r="0.6" opacity="0.35"/>
+    <circle cx="960" cy="305" r="0.7" opacity="0.42"/>
+    <circle cx="750" cy="380" r="0.6" opacity="0.38"/>
+  </g>
+  <!-- Small (r 1.0–1.4) -->
+  <g fill="white">
+    <circle cx="103" cy="58"  r="1.1" opacity="0.7"/>
+    <circle cx="338" cy="42"  r="1.0" opacity="0.65"/>
+    <circle cx="611" cy="58"  r="1.2" opacity="0.7"/>
+    <circle cx="824" cy="44"  r="1.0" opacity="0.65"/>
+    <circle cx="178" cy="145" r="1.1" opacity="0.6"/>
+    <circle cx="870" cy="138" r="1.2" opacity="0.65"/>
+    <circle cx="58"  cy="265" r="1.0" opacity="0.55"/>
+    <circle cx="946" cy="278" r="1.1" opacity="0.55"/>
+    <circle cx="72"  cy="372" r="1.0" opacity="0.5"/>
+    <circle cx="930" cy="178" r="1.0" opacity="0.58"/>
+    <circle cx="268" cy="80"  r="1.1" opacity="0.6"/>
+    <circle cx="748" cy="95"  r="1.0" opacity="0.62"/>
+  </g>
+  <!-- Bright stars (r 1.6–2.2, with glow) -->
+  <g filter="url(#starGlow)" fill="white">
+    <circle cx="186" cy="66"  r="1.8" opacity="0.85"/>
+    <circle cx="432" cy="37"  r="1.6" opacity="0.80"/>
+    <circle cx="690" cy="49"  r="2.0" opacity="0.88"/>
+    <circle cx="912" cy="72"  r="1.7" opacity="0.82"/>
+    <circle cx="54"  cy="192" r="1.6" opacity="0.72"/>
+    <circle cx="954" cy="210" r="1.8" opacity="0.75"/>
+    <circle cx="108" cy="302" r="1.6" opacity="0.65"/>
+    <circle cx="906" cy="388" r="1.7" opacity="0.6"/>
+  </g>
+
+  <!-- ── Horizon glow (blue atmospheric rim) ── -->
+  <rect x="0" y="480" width="1000" height="200" fill="url(#horizonGlow)"/>
+
+  <!-- ── Moon corona (big soft halo) ── -->
+  <circle cx="500" cy="345" r="310" fill="url(#corona)" filter="url(#bigGlow)"/>
+
+  <!-- ── Concentric orbit rings ── -->
+  <circle cx="500" cy="345" r="208" fill="none" stroke="#3b82f6" stroke-width="0.5" opacity="0.12"/>
+  <circle cx="500" cy="345" r="178" fill="none" stroke="#3b82f6" stroke-width="0.6" opacity="0.18"/>
+  <circle cx="500" cy="345" r="152" fill="none" stroke="#60a5fa" stroke-width="0.8" opacity="0.26"/>
+  <circle cx="500" cy="345" r="132" fill="none" stroke="#93c5fd" stroke-width="0.6" opacity="0.22"/>
+
+  <!-- ── Moon glow bloom ── -->
+  <circle cx="500" cy="345" r="116" fill="#1e40af" filter="url(#moonGlow)" opacity="0.7"/>
+
+  <!-- ── Moon surface ── -->
+  <circle cx="500" cy="345" r="110" fill="url(#moonSurface)"/>
+
+  <!-- Moon limb ring -->
+  <circle cx="500" cy="345" r="110" fill="none" stroke="white" stroke-width="0.8" opacity="0.35"/>
+
+  <!-- Moon highlight arc (specular) -->
+  <path d="M 440 305 Q 490 288 540 308" stroke="white" stroke-width="2" fill="none"
+        stroke-linecap="round" opacity="0.28"/>
+
+  <!-- Moon secondary shadow arc -->
+  <path d="M 446 380 Q 498 398 550 378" stroke="#1e3a8a" stroke-width="3" fill="none"
+        stroke-linecap="round" opacity="0.35"/>
+
+  <!-- ── Water reflection shimmer ── -->
+  <!-- Bright reflection column -->
+  <rect x="472" y="478" width="56" height="2"  fill="#93c5fd" opacity="0.28" rx="1"/>
+  <rect x="458" y="492" width="84" height="1.5" fill="#60a5fa" opacity="0.20" rx="1"/>
+  <rect x="464" y="506" width="72" height="1.5" fill="#3b82f6" opacity="0.16" rx="1"/>
+  <rect x="469" y="520" width="62" height="1"   fill="#3b82f6" opacity="0.12" rx="1"/>
+  <rect x="474" y="534" width="52" height="1"   fill="#1d4ed8" opacity="0.08" rx="1"/>
+
+  <!-- Side shimmer lines -->
+  <line x1="300" y1="482" x2="456" y2="482" stroke="#3b82f6" stroke-width="0.6" opacity="0.10"/>
+  <line x1="544" y1="482" x2="700" y2="482" stroke="#3b82f6" stroke-width="0.6" opacity="0.10"/>
+  <line x1="330" y1="496" x2="448" y2="496" stroke="#3b82f6" stroke-width="0.5" opacity="0.07"/>
+  <line x1="552" y1="496" x2="670" y2="496" stroke="#3b82f6" stroke-width="0.5" opacity="0.07"/>
+  <line x1="360" y1="510" x2="442" y2="510" stroke="#1d4ed8" stroke-width="0.5" opacity="0.05"/>
+  <line x1="558" y1="510" x2="640" y2="510" stroke="#1d4ed8" stroke-width="0.5" opacity="0.05"/>
+
+  <!-- ── Vignette ── -->
+  <rect width="1000" height="1000" fill="url(#vignette)"/>
+
+  <!-- ── Bottom fade ── -->
+  <rect x="0" y="560" width="1000" height="440" fill="url(#bottomFade)"/>
+
+  <!-- ── Typography ── -->
+
+  <!-- DIANA — large headline -->
+  <text
+    x="500" y="710"
+    text-anchor="middle"
+    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-size="152"
+    font-weight="900"
+    letter-spacing="22"
+    fill="white"
+    filter="url(#textGlow)"
+    opacity="0.97"
+  >DIANA</text>
+
+  <!-- Thin rule -->
+  <rect x="192" y="726" width="616" height="0.8" fill="#3b82f6" opacity="0.55" rx="0.4"/>
+
+  <!-- MIDNIGHT BLUE — subtitle -->
+  <text
+    x="500" y="782"
+    text-anchor="middle"
+    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-size="23"
+    font-weight="300"
+    letter-spacing="15"
+    fill="#93c5fd"
+    opacity="0.82"
+  >MIDNIGHT BLUE</text>
+
+</svg>

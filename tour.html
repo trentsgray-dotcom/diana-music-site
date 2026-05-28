@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tour — DIANA</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #1A1A1A;
+      --white: #FFFFFF;
+      --blue: #3B82F6;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid #e5e5e5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--blue); }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--black);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-bottom: 1px solid #e5e5e5;
+      padding: 1.5rem 2rem;
+      z-index: 99;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem 3.5rem;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .page-header p {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    /* ── Show list ── */
+    .show-list {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 7rem;
+    }
+
+    /* ── Show row ── */
+    .show-row {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid #e8e8e8;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease, background 0.2s;
+    }
+
+    .show-row:first-child {
+      border-top: 1px solid #e8e8e8;
+    }
+
+    .show-row.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .show-row:hover {
+      background: #fafafa;
+      margin: 0 -1.5rem;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    /* Date */
+    .show-date {
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .date-day {
+      display: block;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .date-month {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      opacity: 0.7;
+      margin-top: 3px;
+    }
+
+    /* Venue info */
+    .show-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .show-city {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .show-venue {
+      font-size: 0.83rem;
+      color: #888;
+      letter-spacing: 0.04em;
+    }
+
+    /* Ticket button */
+    .ticket-btn {
+      display: inline-block;
+      background: none;
+      border: 1.5px solid var(--black);
+      color: var(--black);
+      text-decoration: none;
+      border-radius: 50px;
+      padding: 0.6rem 1.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .ticket-btn:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .ticket-btn:active { transform: translateY(0); }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid #e5e5e5;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #aaa;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .show-row {
+        grid-template-columns: 80px 1fr;
+        grid-template-rows: auto auto;
+        row-gap: 1rem;
+      }
+
+      .show-date { grid-row: 1; }
+      .show-info { grid-row: 1; }
+
+      .ticket-btn {
+        grid-column: 1 / -1;
+        text-align: center;
+      }
+
+      .show-row:hover {
+        margin: 0 -1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .show-row { grid-template-columns: 70px 1fr; }
+      .date-day  { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ── -->
+  <nav>
+    <a class="nav-logo" href="index.html">DIANA</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#music">Music</a></li>
+      <li><a href="merch.html">Merch</a></li>
+      <li><a href="tour.html" class="active">Tour</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html"       onclick="closeMenu()">Home</a>
+    <a href="index.html#music" onclick="closeMenu()">Music</a>
+    <a href="merch.html"       onclick="closeMenu()">Merch</a>
+    <a href="tour.html"        onclick="closeMenu()">Tour</a>
+  </div>
+
+  <!-- ── Page header ── -->
+  <header class="page-header">
+    <p>2025 North American Tour</p>
+    <h1>Upcoming Shows</h1>
+  </header>
+
+  <!-- ── Show list ── -->
+  <section class="show-list" id="showList">
+
+    <div class="show-row">
+      <div class="show-date">
+        <span class="date-day">15</span>
+        <span class="date-month">Mar</span>
+      </div>
+      <div class="show-info">
+        <span class="show-city">New York, NY</span>
+        <span class="show-venue">Brooklyn Steel</span>
+      </div>
+      <a class="ticket-btn" href="#" target="_blank" rel="noopener">Get Tickets</a>
+    </div>
+
+    <div class="show-row">
+      <div class="show-date">
+        <span class="date-day">22</span>
+        <span class="date-month">Mar</span>
+      </div>
+      <div class="show-info">
+        <span class="show-city">Washington, D.C.</span>
+        <span class="show-venue">9:30 Club</span>
+      </div>
+      <a class="ticket-btn" href="#" target="_blank" rel="noopener">Get Tickets</a>
+    </div>
+
+    <div class="show-row">
+      <div class="show-date">
+        <span class="date-day">01</span>
+        <span class="date-month">Apr</span>
+      </div>
+      <div class="show-info">
+        <span class="show-city">Atlanta, GA</span>
+        <span class="show-venue">Terminal West</span>
+      </div>
+      <a class="ticket-btn" href="#" target="_blank" rel="noopener">Get Tickets</a>
+    </div>
+
+    <div class="show-row">
+      <div class="show-date">
+        <span class="date-day">10</span>
+        <span class="date-month">Apr</span>
+      </div>
+      <div class="show-info">
+        <span class="show-city">Chicago, IL</span>
+        <span class="show-venue">Thalia Hall</span>
+      </div>
+      <a class="ticket-btn" href="#" target="_blank" rel="noopener">Get Tickets</a>
+    </div>
+
+    <div class="show-row">
+      <div class="show-date">
+        <span class="date-day">18</span>
+        <span class="date-month">Apr</span>
+      </div>
+      <div class="show-info">
+        <span class="show-city">Los Angeles, CA</span>
+        <span class="show-venue">The Fonda Theatre</span>
+      </div>
+      <a class="ticket-btn" href="#" target="_blank" rel="noopener">Get Tickets</a>
+    </div>
+
+    <div class="show-row">
+      <div class="show-date">
+        <span class="date-day">25</span>
+        <span class="date-month">Apr</span>
+      </div>
+      <div class="show-info">
+        <span class="show-city">San Francisco, CA</span>
+        <span class="show-venue">The Fillmore</span>
+      </div>
+      <a class="ticket-btn" href="#" target="_blank" rel="noopener">Get Tickets</a>
+    </div>
+
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>&copy; 2024 Diana &nbsp;·&nbsp; All rights reserved</footer>
+
+  <script>
+    // Staggered entrance animation
+    const rows = document.querySelectorAll('.show-row');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    rows.forEach((row, i) => {
+      setTimeout(() => {
+        row.classList.add('visible');
+      }, 120 + i * 110);
+      observer.observe(row);
+    });
+
+    // Mobile nav
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

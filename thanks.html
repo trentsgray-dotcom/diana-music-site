@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — DIANA</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #1A1A1A;
+      --white: #FFFFFF;
+      --blue: #3B82F6;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid #e5e5e5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--black);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-bottom: 1px solid #e5e5e5;
+      padding: 1.5rem 2rem;
+      z-index: 99;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Confetti canvas ── */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Main content ── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    /* Checkmark */
+    .check-wrap {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+      animation-delay: 0.15s;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .check-wrap svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    .check-path {
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+      animation: draw 0.45s ease forwards;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes draw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Text */
+    .headline {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      animation: rise 0.5s ease both;
+      animation-delay: 0.35s;
+    }
+
+    .body-text {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.65;
+      max-width: 360px;
+      animation: rise 0.5s ease both;
+      animation-delay: 0.45s;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Button */
+    .back-btn {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 50px;
+      padding: 0.9rem 2rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.15s;
+      animation: rise 0.5s ease both;
+      animation-delay: 0.55s;
+    }
+
+    .back-btn:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    .back-btn:active { transform: translateY(0); }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid #e5e5e5;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #aaa;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .nav-links    { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- ── Nav ── -->
+  <nav>
+    <a class="nav-logo" href="index.html">DIANA</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#music">Music</a></li>
+      <li><a href="merch.html">Merch</a></li>
+      <li><a href="tour.html">Tour</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html"       onclick="closeMenu()">Home</a>
+    <a href="index.html#music" onclick="closeMenu()">Music</a>
+    <a href="merch.html"       onclick="closeMenu()">Merch</a>
+    <a href="tour.html"        onclick="closeMenu()">Tour</a>
+  </div>
+
+  <!-- ── Content ── -->
+  <main>
+    <div class="card">
+
+      <div class="check-wrap">
+        <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline
+            class="check-path"
+            points="10,27 21,38 42,16"
+            stroke="#3B82F6"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <h1 class="headline">Order Confirmed!</h1>
+
+      <p class="body-text">
+        Thank you for supporting Diana.<br>
+        Your order is on its way.
+      </p>
+
+      <a class="back-btn" href="index.html">Back to Site</a>
+
+    </div>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer>&copy; 2024 Diana &nbsp;·&nbsp; All rights reserved</footer>
+
+  <script>
+    // ── Mobile nav ──
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+
+    // ── Confetti ──
+    (function () {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+
+      const COLORS = [
+        '#3B82F6', // blue
+        '#60a5fa', // blue-400
+        '#93c5fd', // blue-300
+        '#1A1A1A', // black
+        '#bfdbfe', // blue-200
+      ];
+
+      const PIECE_COUNT = 90;
+      const GRAVITY     = 0.22;
+      const DRAG        = 0.985;
+      const FADE_START  = 0.72; // fraction of lifespan before fade begins
+      const LIFESPAN    = 280;  // frames
+
+      let pieces = [];
+      let frame  = 0;
+      let raf;
+
+      function resize() {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function randomBetween(a, b) {
+        return a + Math.random() * (b - a);
+      }
+
+      function spawn() {
+        const cx = canvas.width  * randomBetween(0.2, 0.8);
+        const cy = canvas.height * randomBetween(0.0, 0.35);
+
+        for (let i = 0; i < PIECE_COUNT; i++) {
+          const angle = randomBetween(0, Math.PI * 2);
+          const speed = randomBetween(1.5, 5.5);
+          pieces.push({
+            x:    cx,
+            y:    cy,
+            vx:   Math.cos(angle) * speed,
+            vy:   Math.sin(angle) * speed - randomBetween(1, 3),
+            w:    randomBetween(5, 10),
+            h:    randomBetween(3, 6),
+            rot:  randomBetween(0, Math.PI * 2),
+            spin: randomBetween(-0.12, 0.12),
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            life: 0,
+            maxLife: Math.floor(LIFESPAN * randomBetween(0.7, 1)),
+          });
+        }
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = pieces.length - 1; i >= 0; i--) {
+          const p = pieces[i];
+          p.life++;
+
+          if (p.life > p.maxLife) {
+            pieces.splice(i, 1);
+            continue;
+          }
+
+          p.vx *= DRAG;
+          p.vy  = p.vy * DRAG + GRAVITY;
+          p.x  += p.vx;
+          p.y  += p.vy;
+          p.rot += p.spin;
+
+          const progress = p.life / p.maxLife;
+          const alpha = progress > FADE_START
+            ? 1 - (progress - FADE_START) / (1 - FADE_START)
+            : 1;
+
+          ctx.save();
+          ctx.globalAlpha = alpha * 0.85;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+
+        frame++;
+        if (pieces.length > 0) {
+          raf = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Stagger two bursts for a fuller effect
+      setTimeout(() => { spawn(); raf = requestAnimationFrame(tick); }, 200);
+      setTimeout(() => { spawn(); }, 500);
+    })();
+  </script>
+</body>
+</html>

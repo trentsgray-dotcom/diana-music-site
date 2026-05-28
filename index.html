@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIANA</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #1A1A1A;
+      --white: #FFFFFF;
+      --blue: #3B82F6;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid #e5e5e5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--black);
+      transition: all 0.25s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-bottom: 1px solid #e5e5e5;
+      padding: 1.5rem 2rem;
+      z-index: 99;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Hero ── */
+    #home {
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .hero-name {
+      font-size: clamp(80px, 16vw, 180px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--black);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-name::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--blue), #60a5fa, var(--blue));
+      background-size: 200% 100%;
+      animation: shimmer 2.5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    .hero-tagline {
+      margin-top: 2.5rem;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #888;
+      font-weight: 500;
+    }
+
+    /* ── Sections shared ── */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Featured Single ── */
+    #music .single-card {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .album-art {
+      width: 300px;
+      height: 300px;
+      flex-shrink: 0;
+      background: #02060f;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(59,130,246,0.18), 0 2px 12px rgba(0,0,0,0.4);
+    }
+
+    .album-art img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .single-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .single-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .single-meta {
+      font-size: 0.85rem;
+      color: #888;
+      letter-spacing: 0.05em;
+      margin-bottom: 2rem;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      padding: 0.85rem 1.75rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .play-btn:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    .play-btn:active {
+      transform: translateY(0);
+    }
+
+    .play-icon {
+      width: 18px;
+      height: 18px;
+      fill: var(--white);
+      flex-shrink: 0;
+    }
+
+    /* ── Merch ── */
+    #merch-section {
+      background: #fafafa;
+      max-width: none;
+      padding: 6rem 2rem;
+    }
+
+    #merch-section .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .merch-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .merch-img {
+      width: 300px;
+      height: 300px;
+      flex-shrink: 0;
+      background: #e0e0e0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .merch-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #d0d0d0 25%, #e0e0e0 50%, #d0d0d0 75%);
+      background-size: 200% 200%;
+      animation: subtle-pulse 3s ease-in-out infinite 0.5s;
+    }
+
+    .merch-img-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #aaa;
+    }
+
+    .merch-info {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+    }
+
+    .merch-name {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .merch-desc {
+      font-size: 0.9rem;
+      color: #666;
+      max-width: 320px;
+    }
+
+    .merch-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .shop-btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: var(--blue);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 50px;
+      padding: 0.85rem 1.75rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.15s;
+      align-self: flex-start;
+    }
+
+    .shop-btn:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    .shop-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ── Mailing List ── */
+    #mailing {
+      text-align: center;
+      padding: 7rem 2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .mailing-heading {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+
+    .mailing-sub {
+      font-size: 0.9rem;
+      color: #888;
+      letter-spacing: 0.05em;
+      margin-bottom: 2.5rem;
+    }
+
+    .mailing-form {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .email-input {
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+      padding: 0.85rem 1.25rem;
+      border: 1.5px solid #d0d0d0;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--black);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .email-input:focus {
+      border-color: var(--blue);
+    }
+
+    .email-input::placeholder {
+      color: #bbb;
+    }
+
+    .subscribe-btn {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      padding: 0.85rem 1.75rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .subscribe-btn:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    .subscribe-btn:active {
+      transform: translateY(0);
+    }
+
+    .success-msg {
+      display: none;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: 0.05em;
+    }
+
+    .success-msg.visible {
+      display: block;
+      animation: fade-in 0.4s ease;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid #e5e5e5;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #aaa;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-hamburger {
+        display: flex;
+      }
+
+      .album-art,
+      .merch-img {
+        width: 100%;
+        height: 0;
+        padding-bottom: 100%;
+        position: relative;
+      }
+
+      .album-art-label,
+      .merch-img-label {
+        position: absolute;
+      }
+
+      #music .single-card,
+      .merch-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .shop-btn {
+        align-self: stretch;
+        text-align: center;
+      }
+
+      .play-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .mailing-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .email-input {
+        max-width: none;
+      }
+
+      .subscribe-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ── -->
+  <nav>
+    <a class="nav-logo" href="#home">DIANA</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#music">Music</a></li>
+      <li><a href="#merch-section">Merch</a></li>
+      <li><a href="#tour">Tour</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home"         onclick="closeMenu()">Home</a>
+    <a href="#music"        onclick="closeMenu()">Music</a>
+    <a href="#merch-section" onclick="closeMenu()">Merch</a>
+    <a href="#tour"         onclick="closeMenu()">Tour</a>
+  </div>
+
+  <!-- ── Hero ── -->
+  <section id="home">
+    <h1 class="hero-name">Diana</h1>
+    <p class="hero-tagline">R&amp;B &nbsp;·&nbsp; Soul &nbsp;·&nbsp; New York</p>
+  </section>
+
+  <!-- ── Featured Single ── -->
+  <section id="music">
+    <p class="section-label">Featured Single</p>
+    <div class="single-card">
+      <div class="album-art">
+        <img src="midnight-blue-cover.svg" alt="Midnight Blue — Diana album cover" />
+      </div>
+      <div class="single-info">
+        <h2 class="single-title">Midnight Blue</h2>
+        <p class="single-meta">Single &nbsp;·&nbsp; 2024</p>
+        <button class="play-btn" aria-label="Play Midnight Blue">
+          <svg class="play-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          Play Now
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Featured Merch ── -->
+  <div id="merch-section">
+    <div class="inner">
+      <p class="section-label">Featured Merch</p>
+      <div class="merch-card">
+        <div class="merch-img">
+          <span class="merch-img-label">Hoodie Photo</span>
+        </div>
+        <div class="merch-info">
+          <h2 class="merch-name">Diana Classic Hoodie</h2>
+          <p class="merch-desc">Premium heavyweight fleece. Embroidered logo. Available in sizes XS–3XL.</p>
+          <p class="merch-price">$65.00</p>
+          <a class="shop-btn" href="merch.html">Shop Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Tour placeholder (anchor target) ── -->
+  <div id="tour" style="height:0;overflow:hidden;" aria-hidden="true"></div>
+
+  <!-- ── Mailing List ── -->
+  <section id="mailing">
+    <h2 class="mailing-heading">Stay in the Loop</h2>
+    <p class="mailing-sub">New music, tour dates, and exclusive drops — straight to your inbox.</p>
+    <form class="mailing-form" id="mailingForm" novalidate>
+      <input
+        class="email-input"
+        type="email"
+        id="emailInput"
+        placeholder="your@email.com"
+        autocomplete="email"
+        required
+      />
+      <button class="subscribe-btn" type="submit">Subscribe</button>
+    </form>
+    <p class="success-msg" id="successMsg">You're on the list. Thank you!</p>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    &copy; 2024 Diana &nbsp;·&nbsp; All rights reserved
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // Mailing list
+    document.getElementById('mailingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const input = document.getElementById('emailInput');
+      if (!input.value || !input.validity.valid) {
+        input.focus();
+        return;
+      }
+      this.style.display = 'none';
+      document.getElementById('successMsg').classList.add('visible');
+    });
+  </script>
+</body>
+</html>

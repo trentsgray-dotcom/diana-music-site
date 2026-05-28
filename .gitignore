@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Credentials & sensitive docs
+Stripe/
+
+# Env files (if added later)
+.env
+.env.local
+.env*.local
+
+# Dependencies (if a build step is added later)
+node_modules/
